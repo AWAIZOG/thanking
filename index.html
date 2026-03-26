@@ -8,41 +8,63 @@
 body {
   margin: 0;
   height: 100vh;
-  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  background: linear-gradient(-45deg, #ff6a88, #ff99ac, #6a82fb, #fc5c7d);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
   font-family: 'Poppins', sans-serif;
   color: white;
   text-align: center;
   overflow-x: hidden;
 }
 
-/* Container */
+@keyframes gradient {
+  0% { background-position: 0% }
+  50% { background-position: 100% }
+  100% { background-position: 0% }
+}
+
+/* Glass card */
 .container {
-  margin-top: 15%;
+  margin-top: 10%;
+  padding: 40px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  width: 60%;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
 }
 
 /* Text */
 h1 {
-  font-size: 38px;
+  font-size: 40px;
 }
 
 p {
   font-size: 20px;
-  min-height: 30px;
+  min-height: 40px;
 }
 
 /* Button */
 button {
   padding: 12px 25px;
+  border-radius: 30px;
   border: none;
-  border-radius: 25px;
-  background: #ff4e50;
-  color: white;
+  background: white;
+  color: #ff4e50;
   font-size: 18px;
   cursor: pointer;
-  margin-top: 20px;
+  transition: 0.3s;
 }
 
-/* Floating hearts */
+button:hover {
+  transform: scale(1.1);
+  background: #ff4e50;
+  color: white;
+}
+
+/* Hearts */
 .heart {
   position: absolute;
   bottom: -20px;
@@ -58,34 +80,25 @@ button {
 /* Gallery */
 .gallery {
   display: none;
-  margin-top: 50px;
+  margin-top: 40px;
 }
 
 .gallery img {
-  width: 150px;
+  width: 180px;
+  border-radius: 15px;
   margin: 10px;
-  border-radius: 15px;
+  transition: 0.3s;
 }
 
-/* Popup */
-.popup {
+.gallery img:hover {
+  transform: scale(1.1);
+}
+
+/* Final screen */
+.final {
   display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.8);
-  justify-content: center;
-  align-items: center;
-}
-
-.popup-content {
-  background: white;
-  color: black;
-  padding: 30px;
-  border-radius: 15px;
-  text-align: center;
+  font-size: 30px;
+  margin-top: 50px;
 }
 </style>
 
@@ -94,26 +107,19 @@ button {
 <body>
 
 <div class="container">
-  <h1 id="title">Hey… ❤️</h1>
+  <h1 id="title">Hey ❤️</h1>
   <p id="text"></p>
-  <button onclick="next()">Click Me</button>
-</div>
+  <button onclick="next()">Continue</button>
 
-<!-- Gallery -->
-<div class="gallery" id="gallery">
-  <h2>Our Memories 📸</h2>
-  <img src="img1.jpg">
-  <img src="img2.jpg">
-  <img src="img3.jpg">
-</div>
+  <div class="gallery" id="gallery">
+    <h2>Our Moments 📸</h2>
+    <img src="img1.jpg">
+    <img src="img2.jpg">
+    <img src="img3.jpg">
+  </div>
 
-<!-- Popup -->
-<div class="popup" id="popup">
-  <div class="popup-content">
-    <h2>For You 💖</h2>
-    <p>You are one of the best things that happened to me…  
-    Thank you for making my life better 🥺</p>
-    <button onclick="closePopup()">Close</button>
+  <div class="final" id="final">
+    Thank you for being in my life ❤️🥺
   </div>
 </div>
 
@@ -124,58 +130,43 @@ function createHeart() {
   heart.classList.add("heart");
   heart.innerHTML = "💖";
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
   document.body.appendChild(heart);
-
   setTimeout(() => heart.remove(), 6000);
 }
-setInterval(createHeart, 300);
+setInterval(createHeart, 250);
 
 /* Typing effect */
-function typeText(message) {
+function typeText(msg) {
   let i = 0;
-  let textElement = document.getElementById("text");
-  textElement.innerHTML = "";
-  
+  let text = document.getElementById("text");
+  text.innerHTML = "";
   function typing() {
-    if (i < message.length) {
-      textElement.innerHTML += message.charAt(i);
+    if (i < msg.length) {
+      text.innerHTML += msg.charAt(i);
       i++;
-      setTimeout(typing, 40);
+      setTimeout(typing, 35);
     }
   }
   typing();
 }
 
-/* Steps */
 let step = 0;
 
 function next() {
-  if (step === 0) {
-    typeText("I didn’t expect something like that from you…");
-  }
-  else if (step === 1) {
-    typeText("But you made me feel really special 🥺");
-  }
-  else if (step === 2) {
-    typeText("So this is my small effort… just for you ❤️");
-  }
-  else if (step === 3) {
-    typeText("You matter to me more than you think 💖");
-  }
+  if (step === 0) typeText("I didn’t expect that from you…");
+  else if (step === 1) typeText("But you made my day unforgettable 🥺");
+  else if (step === 2) typeText("So I made this… just for you ❤️");
+  else if (step === 3) typeText("You mean more to me than words can say 💖");
   else if (step === 4) {
     document.getElementById("gallery").style.display = "block";
-    typeText("These moments mean a lot to me 📸");
+    typeText("These memories matter to me 📸");
   }
   else if (step === 5) {
-    document.getElementById("popup").style.display = "flex";
+    document.getElementById("final").style.display = "block";
+    typeText("");
   }
   step++;
-}
-
-/* Close popup */
-function closePopup() {
-  document.getElementById("popup").style.display = "none";
 }
 </script>
 
